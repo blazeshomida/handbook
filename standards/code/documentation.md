@@ -80,7 +80,7 @@ For public functions, classes, types, constants, modules, and package entry poin
 - Side effects and mutation.
 - Stability or compatibility constraints.
 
-Do not require public documentation to restate obvious names or types. Keep syntax-specific rules in [the JSDoc standard](jsdoc.md).
+Do not require public documentation to restate obvious names or types. Keep syntax-specific rules in [the JSDoc standard](jsdoc.md) or [the Python docstring standard](docstrings.md).
 
 ## Constraints And Tradeoffs
 
@@ -142,6 +142,6 @@ Use links instead of repeating rules owned by another standard.
 
 - Link to [the tooling standard](../tooling.md) for formatter, linter, runtime, and toolchain choices.
 - Link to [the JavaScript standard](javascript.md) and [the TypeScript standard](typescript.md) for language-specific implementation style.
-- Link to [the JSDoc standard](jsdoc.md) for tag syntax and API documentation mechanics.
+- Link to [the JSDoc standard](jsdoc.md) or [the Python docstring standard](docstrings.md) for syntax-specific API documentation.
 
 Do not add a link when a short local rule is clearer than making the reader leave the file.
