@@ -10,6 +10,8 @@ Use [the tooling standard](../tooling.md) for formatter, linter, runtime, and to
 
 ## Naming
 
+Use [the naming standard](naming.md) for language-independent vocabulary and grammatical roles.
+
 Names should reveal purpose, unit, state, or outcome.
 
 Use domain terms consistently. Prefer names that describe what a value means in the current boundary.
