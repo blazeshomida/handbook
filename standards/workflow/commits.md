@@ -281,6 +281,9 @@ docs(guides): 📝 add README guide
 
 ```txt
 feat(imports): ✨ add dry-run import preview
+
+- ✨ show planned changes without writing records
+- 🧪 verify dry runs leave stored records unchanged
 ```
 
 ### Bug Fix
@@ -293,12 +296,18 @@ fix(parser): 🐛 handle empty CSV rows
 
 ```txt
 BREAKING(api): 💥 rename createClient
+
+- 💥 replace the exported createClient function with createApiClient
+- 📝 document the import update for existing callers
 ```
 
 ### Unstable Surface
 
 ```txt
 feat(unstable/parser): ✨ add draft streaming API
+
+- ✨ allow callers to feed input in chunks
+- 🧪 cover tokens split across chunk boundaries
 ```
 
 ### Invalid Body
