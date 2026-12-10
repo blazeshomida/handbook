@@ -28,7 +28,7 @@ fix(parser): 🐛 handle empty input
 feat(core,cli): ✨ add import preview command
 ```
 
-The commit body is optional. When present, it must use bullet points only.
+Prefer a commit body for meaningful changes. A title alone is sufficient when the change is trivial and the title fully communicates its intent. When present, the body must use gitmoji-prefixed bullet points only.
 
 ```txt
 feat(parser): ✨ add incremental parsing
@@ -59,7 +59,7 @@ The gitmoji is a scan marker for intent.
 
 Each commit title must include exactly one primary gitmoji. The gitmoji must match the selected tag.
 
-Body bullets may use gitmoji when the marker helps scan mixed changes, but they do not replace clear text.
+Every body bullet must begin with one gitmoji that matches the intent of that bullet. Body gitmoji may differ from the title gitmoji when the commit includes supporting changes. Gitmoji do not replace clear text.
 
 ### `title`
 
@@ -187,11 +187,13 @@ The `unstable` modifier signals patch-only release impact. It does not make an i
 
 ## Body Rules
 
-Use a body when the commit changes multiple concerns, carries risk, or needs more detail than the title can hold.
+Prefer a body for substantive commits, especially when a change includes supporting work, carries risk, or needs more detail than the title can hold. Omit the body only when it would add no useful information.
 
 Body rules:
 
 - Use bullet points only.
+- Begin each bullet with one appropriate gitmoji followed by a space and a concrete description.
+- Choose the gitmoji for the bullet's intent using the mapping above, rather than mechanically repeating the title gitmoji.
 - Describe one atomic change per bullet.
 - Keep each bullet concrete.
 - Do not include version numbers.
@@ -279,6 +281,9 @@ docs(guides): 📝 add README guide
 
 ```txt
 feat(imports): ✨ add dry-run import preview
+
+- ✨ show planned changes without writing records
+- 🧪 verify dry runs leave stored records unchanged
 ```
 
 ### Bug Fix
@@ -291,12 +296,18 @@ fix(parser): 🐛 handle empty CSV rows
 
 ```txt
 BREAKING(api): 💥 rename createClient
+
+- 💥 replace the exported createClient function with createApiClient
+- 📝 document the import update for existing callers
 ```
 
 ### Unstable Surface
 
 ```txt
 feat(unstable/parser): ✨ add draft streaming API
+
+- ✨ allow callers to feed input in chunks
+- 🧪 cover tokens split across chunk boundaries
 ```
 
 ### Invalid Body
@@ -323,7 +334,9 @@ Use this checklist before committing:
 - Does the gitmoji match the tag?
 - Does the scope answer what the change applies to?
 - Is the title short, specific, imperative, and present tense?
+- Does a substantive change have a useful body?
 - Is the body bullet-only when present?
+- Does every body bullet begin with a gitmoji matching its intent?
 - Does each body bullet describe one atomic change?
 - Is any breaking change visible through `BREAKING` in the title?
 - Is release intent absent from normal commits?
