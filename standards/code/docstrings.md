@@ -21,9 +21,14 @@ A one-line docstring is sufficient when it states the complete useful contract. 
 Apply [the Markdown conventions](documentation.md#markdown-in-documentation)
 within docstrings, including the bodies of Google-style sections. Keep the
 structured section names and entry indentation; Markdown is content, not a
-replacement for the structured API contract.
+replacement for the structured API contract. Use short, focused paragraphs and
+choose lists, tables, blockquotes, mathematics and code where they communicate
+the contract more clearly.
 
-Use inline code for identifiers and literals in prose. Use language-tagged
+Keep Google-style argument, attribute and exception labels in their ordinary
+source form (`name: Description.`). A supporting reference renderer should
+present these entries as lists with code-formatted labels, including continuation
+content. Use inline code for identifiers and literals in prose. Use language-tagged
 fences for multiline examples, or Python doctest syntax when examples are
 intended to run through doctest. Use tables where a compact schema, comparison
 or state matrix improves readability. Keep tables and fenced blocks consistently
@@ -33,7 +38,9 @@ Use source-resolvable API links when the project's generator supports them.
 Otherwise use ordinary Markdown links or inline code; do not invent unresolved
 references. Verify the supported Markdown dialect in generated documentation.
 A docstring containing Markdown remains a Python string, not an executable
-example or proof of rendering support.
+example or proof of rendering support. Prefer raw docstrings when mathematical
+notation contains backslashes; otherwise escape Python string literals correctly.
+Use math delimiters only where the project's documentation renderer supports them.
 
 ## Sections
 
@@ -108,7 +115,8 @@ Prefer one canonical behavioral specification when detailed semantics exceed a d
 - Are units, restrictions, and state changes documented when relevant?
 - Do examples agree with the signature and contract?
 - Does the docstring avoid redundant types and empty sections?
-- Are code identifiers, examples, tables and links formatted for the supported documentation renderer?
+- Are code identifiers, lists, tables, caveats, formulas, examples and links formatted for the supported documentation renderer?
+- Can a reader scan the contract without working through unnecessarily dense paragraphs?
 
 ## References
 

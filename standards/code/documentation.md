@@ -31,7 +31,17 @@ tables, where they communicate a contract more clearly than prose.
 - Use fenced code blocks with a language identifier for multiline examples.
   Use a longer outer fence when an example itself contains a fence.
 - Use tables for compact schemas, units, state transitions, comparisons and
-  boundary conditions. Prefer prose for explanations and long descriptions.
+  boundary conditions. Use short paragraphs for context and rationale.
+- Use unordered lists for constraints, guarantees and independent conditions;
+  ordered lists for procedures where sequence matters.
+- Use blockquotes for consequential caveats or limitations when emphasis helps.
+- Use inline mathematical notation for short relationships and display math for
+  definitions and derivations when the renderer supports them. Define symbols,
+  units and assumptions; preserve readable source and use the supported math
+  dialect rather than embedding unverified HTML.
+- Keep paragraphs focused on one concept. Prefer structured content over dense
+  prose when it improves scanning; do not impose arbitrary length limits or
+  duplicate information solely to fill a section.
 - Use descriptive links to authoritative references and related APIs. Use
   renderer-supported intra-documentation links only when they resolve reliably.
 - Keep heading levels, list nesting and table headers meaningful. Do not rely
