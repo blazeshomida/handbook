@@ -16,6 +16,25 @@ Use [code documentation](documentation.md) to decide what needs documentation, [
 
 A one-line docstring is sufficient when it states the complete useful contract. Do not require empty sections or repeat information already clear from the signature.
 
+## Markdown Content
+
+Apply [the Markdown conventions](documentation.md#markdown-in-documentation)
+within docstrings, including the bodies of Google-style sections. Keep the
+structured section names and entry indentation; Markdown is content, not a
+replacement for the structured API contract.
+
+Use inline code for identifiers and literals in prose. Use language-tagged
+fences for multiline examples, or Python doctest syntax when examples are
+intended to run through doctest. Use tables where a compact schema, comparison
+or state matrix improves readability. Keep tables and fenced blocks consistently
+indented within their enclosing section, with blank lines around block content.
+
+Use source-resolvable API links when the project's generator supports them.
+Otherwise use ordinary Markdown links or inline code; do not invent unresolved
+references. Verify the supported Markdown dialect in generated documentation.
+A docstring containing Markdown remains a Python string, not an executable
+example or proof of rendering support.
+
 ## Sections
 
 Include only sections that add meaningful information. Use this order for sections that apply.
@@ -51,10 +70,10 @@ Make consequential failures discoverable without reading the implementation.
 
 ```python
 def fraction(part: int, total: int) -> float:
-    """Return the fraction of a nonnegative whole represented by part.
+    """Return the fraction of a nonnegative whole represented by `part`.
 
     Args:
-        part: Count between zero and total, inclusive.
+        part: Count between zero and `total`, inclusive.
         total: Positive count of the whole population.
 
     Returns:
@@ -89,10 +108,12 @@ Prefer one canonical behavioral specification when detailed semantics exceed a d
 - Are units, restrictions, and state changes documented when relevant?
 - Do examples agree with the signature and contract?
 - Does the docstring avoid redundant types and empty sections?
+- Are code identifiers, examples, tables and links formatted for the supported documentation renderer?
 
 ## References
 
 - [PEP 257](https://peps.python.org/pep-0257/): Python docstring conventions.
 - [Google Python style guide](https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings): structured section syntax.
+- [Rustdoc writing guide](https://doc.rust-lang.org/rustdoc/how-to-write-documentation.html): Markdown-based API documentation.
 - [Rust API documentation guidelines](https://rust-lang.github.io/api-guidelines/documentation.html): explicit failure and behavioral considerations.
 - [TradingView Pine Script built-ins](https://www.tradingview.com/pine-script-docs/language/built-ins/): precise reference signatures and argument contracts.

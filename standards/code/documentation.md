@@ -20,6 +20,26 @@ Good code documentation is:
 
 Do not document implementation steps that the code already states clearly.
 
+## Markdown In Documentation
+
+Use CommonMark-compatible Markdown for documentation prose when the target
+supports it. Use supported GitHub Flavored Markdown (GFM) extensions, such as
+tables, where they communicate a contract more clearly than prose.
+
+- Use inline code for identifiers, API names, parameters, types, literal values,
+  exception names, paths and commands. Use ordinary emphasis for prose.
+- Use fenced code blocks with a language identifier for multiline examples.
+  Use a longer outer fence when an example itself contains a fence.
+- Use tables for compact schemas, units, state transitions, comparisons and
+  boundary conditions. Prefer prose for explanations and long descriptions.
+- Use descriptive links to authoritative references and related APIs. Use
+  renderer-supported intra-documentation links only when they resolve reliably.
+- Keep heading levels, list nesting and table headers meaningful. Do not rely
+  on raw HTML, decorative formatting or color alone to convey a contract.
+
+Preserve readable source in editors and plain-text views. Verify the actual
+generated output before claiming support for Markdown extensions.
+
 ## When To Document
 
 Add documentation when it helps a future reader make a correct change, call an API correctly, or understand a non-obvious constraint.
