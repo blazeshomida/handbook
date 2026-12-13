@@ -6,7 +6,7 @@ Pull requests are the review interface for a change.
 
 Use a pull request to explain what changed, why it matters, how it was verified, and what reviewers should inspect before the change becomes project history.
 
-Use this standard when writing, reviewing, or deciding whether to open a pull request. It covers pull request size, titles, bodies, visual proof, testing notes, linked issues, reviewability, breaking change notes, and when not to open or mark a pull request ready. It does not own commit format, the versioning algorithm, or the release process.
+Use this standard when writing, reviewing, opening, or merging a pull request. It covers pull request size, titles, bodies, visual proof, testing notes, linked issues, reviewability, breaking change notes, when not to open or mark a pull request ready, and how to merge it. It does not own commit format, the versioning algorithm, or the release process.
 
 Use [the commit standard](commits.md) for commit and pull request title format. Use [the versioning standard](versioning.md) for version-impact details. Use [the pull request template](../../templates/github/pull_request_template.md) for the copyable GitHub form.
 
@@ -270,6 +270,20 @@ A pull request is ready to merge when:
 - CI is passing or failures are explained.
 
 Do not merge a pull request whose description disagrees with the final diff.
+
+## Merge Method
+
+Keep the default branch history linear. Use **Rebase and merge** by default to
+keep the PR's individual commits without adding a merge commit. Use **Squash
+and merge** only when the repository owner asks for a single commit. Do not
+fall back to a merge commit if GitHub cannot rebase safely. Resolve the conflict
+and reverify the result, or report the blocker.
+
+GitHub assigns new commit IDs when rebasing. For verification or authorized
+branch cleanup, check that the PR is marked merged and its changes landed on
+the default branch. Compare the landed changes or final tree; do not rely on
+the original head commit being an ancestor. Keep branches with unmerged work or
+open dependent PRs. Do not rewrite existing default-branch history.
 
 ## Review Checklist
 
