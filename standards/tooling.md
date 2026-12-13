@@ -29,7 +29,8 @@ This handbook repo uses Vite+ static checks for automated formatting, linting, a
 - Use SolidJS selectively when fine-grained reactivity is the concrete reason.
 - Prefer Tailwind CSS for styling.
 - Prefer shadcn/ui with Base UI components, Luma style, a zinc base, and Tabler icons.
-- Use shadcn presets when a project should change the visual baseline.
+- Use the shadcn preset `bIkeymI` as the default visual baseline for new React applications. Preserve the case-sensitive identifier.
+- Prefer the generated preset configuration and theme over manually recreating tokens. Use another preset only when a project has a concrete reason; document the deviation.
 - Use Motion for animation.
 - Do not choose Astro solely for content collections when the chosen app stack already has a suitable content collections path.
 
